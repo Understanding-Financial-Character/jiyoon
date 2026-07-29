@@ -7,6 +7,7 @@ from app.core.config import get_settings
 from app.core.responses import HealthResponse, MetaResponse
 
 api_router = APIRouter()
+db_session_dependency = Depends(get_db_session)
 
 
 @api_router.get("/health", response_model=HealthResponse, tags=["system"])
@@ -15,7 +16,7 @@ async def health() -> HealthResponse:
 
 
 @api_router.get("/ready", response_model=HealthResponse, tags=["system"])
-async def ready(db: AsyncSession = Depends(get_db_session)) -> HealthResponse:
+async def ready(db: AsyncSession = db_session_dependency) -> HealthResponse:
     try:
         await db.execute(text("SELECT 1"))
     except Exception as exc:
