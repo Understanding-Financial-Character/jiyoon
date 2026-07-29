@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: Financial Character Analysis MVP API
+  version: 0.1.0
+  description: Draft machine-readable contract for Phase 0 tracking.
+servers:
+  - url: http://localhost
+    description: Placeholder local server
+paths:
+  /analysis:
+    post:
+      summary: Submit analysis input
+      operationId: submitAnalysis
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/analysis-request.schema.json
+      responses:
+        "202":
+          description: Analysis accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - analysis_id
+                  - status
+                properties:
+                  analysis_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    enum:
+                      - PENDING
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+        "403":
+          description: Authorization rejected
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+  /analysis/{analysis_id}:
+    get:
+      summary: Retrieve analysis result
+      operationId: getAnalysisResult
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/analysis-result.schema.json
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+        "403":
+          description: Authorization rejected
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+        "404":
+          description: Analysis not found
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/error.schema.json
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
