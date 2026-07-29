@@ -1,0 +1,86 @@
+name: Backend
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "docker-compose.yml"
+      - ".github/workflows/backend.yml"
+      - "docs/phases/backend/**"
+  push:
+    branches:
+      - main
+      - "feat/be-phase-1-fastapi-foundation"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend
+        working-directory: backend
+        run: python -m pip install -e ".[test]"
+
+      - name: Lint
+        working-directory: backend
+        run: ruff check .
+
+      - name: Start PostgreSQL
+        run: docker compose up -d --wait db test-db
+
+      - name: Docker Compose config
+        run: docker compose config
+
+      - name: Docker Compose build API
+        run: docker compose build api
+
+      - name: Alembic upgrade
+        working-directory: backend
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5432/jiyoon
+        run: alembic upgrade head
+
+      - name: Alembic downgrade
+        working-directory: backend
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5432/jiyoon
+        run: alembic downgrade base
+
+      - name: Alembic upgrade again
+        working-directory: backend
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5432/jiyoon
+        run: alembic upgrade head
+
+      - name: Test
+        working-directory: backend
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5433/jiyoon_test
+        run: pytest
+
+      - name: OpenAPI generation
+        working-directory: backend
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5433/jiyoon_test
+        run: |
+          python -c "from app.main import app; schema = app.openapi(); assert schema['info']['version'] == '0.1.0'; assert '/health' in schema['paths']; assert '/ready' in schema['paths']; assert '/api/v1/meta' in schema['paths']; print('openapi ok')"
+
+      - name: Start API container
+        run: docker compose up -d --wait api
+
+      - name: Container HTTP checks
+        run: |
+          curl --fail http://localhost:8000/health
+          curl --fail http://localhost:8000/ready
+          curl --fail http://localhost:8000/api/v1/meta
