@@ -1,8 +1,19 @@
 # Analysis Output Contract
 
-## Status
+## Contract Metadata
 
-Draft for MVP planning. No runtime implementation is included in Phase 0.
+- Status: Draft
+- Version: 0.1.0
+- Owner: AI
+- Reviewers: Backend, Frontend, Security
+- Effective From: Not applicable
+- Replaces: None
+- Breaking Change: No
+
+## Source Of Truth
+
+The machine-readable output schema is
+`docs/contracts/schemas/analysis-result.schema.json`.
 
 ## Required Output Characteristics
 
@@ -10,6 +21,9 @@ Draft for MVP planning. No runtime implementation is included in Phase 0.
 - Results include a visible limitation or uncertainty statement.
 - Results avoid regulated decisions and product recommendations.
 - Results can be rendered by the frontend without exposing hidden analysis artifacts.
+- `limitations` must be non-empty.
+- `disclaimer_code` must be `PROVISIONAL_MVP_ANALYSIS`.
+- Confidence is omitted or marked uncalibrated unless an evaluation method exists.
 
 ## Allowed Output Categories
 
@@ -28,5 +42,4 @@ Draft for MVP planning. No runtime implementation is included in Phase 0.
 
 ## Open Questions
 
-- Exact response schema will be finalized before AI and frontend implementation.
 - Evaluation criteria for result quality will be defined in the AI phase.

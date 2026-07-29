@@ -6,7 +6,11 @@ Implement backend orchestration after Phase 0 contracts are accepted.
 
 ## Implementation Scope
 
-- To be defined when the backend phase starts.
+- Analysis submission endpoint.
+- Analysis result retrieval endpoint.
+- Server-side validation and contract enforcement.
+- Authentication and object-level authorization enforcement.
+- Sensitive-data logging and error redaction.
 
 ## Excluded Scope
 
@@ -17,7 +21,10 @@ Implement backend orchestration after Phase 0 contracts are accepted.
 
 ## Modules Expected To Change
 
-- To be defined when the backend phase starts.
+- Backend API routes or controllers.
+- Backend validation and orchestration services.
+- Backend contract fixtures and tests.
+- Security and logging configuration.
 
 ## Preconditions
 
@@ -26,4 +33,10 @@ Implement backend orchestration after Phase 0 contracts are accepted.
 
 ## Completion Criteria
 
-- To be defined before backend implementation starts.
+- Analysis submission and result retrieval endpoints are implemented.
+- Request and response payloads conform to the accepted contract version.
+- Server-side validation is implemented.
+- Authentication and object-level authorization decisions are applied.
+- Sensitive values are redacted from logs and errors.
+- Unit, integration, and contract tests pass.
+- API verification commands and results are recorded.

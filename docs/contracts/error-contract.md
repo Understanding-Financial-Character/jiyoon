@@ -1,8 +1,19 @@
 # Error Contract
 
-## Status
+## Contract Metadata
 
-Draft for MVP planning. No runtime implementation is included in Phase 0.
+- Status: Draft
+- Version: 0.1.0
+- Owner: Backend
+- Reviewers: Frontend, AI, Security
+- Effective From: Not applicable
+- Replaces: None
+- Breaking Change: No
+
+## Source Of Truth
+
+The machine-readable error schema is
+`docs/contracts/schemas/error.schema.json`.
 
 ## Error Shape
 

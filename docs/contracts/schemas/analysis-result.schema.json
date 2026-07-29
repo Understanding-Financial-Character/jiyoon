@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-result.schema.json",
+  "title": "AnalysisResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "analysis_id",
+    "analysis_version",
+    "model_version",
+    "status",
+    "summary",
+    "patterns",
+    "confidence",
+    "limitations",
+    "data_completeness",
+    "disclaimer_code",
+    "generated_at"
+  ],
+  "properties": {
+    "analysis_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "analysis_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "score", "basis"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "UNCALIBRATED"]
+        },
+        "score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "basis": {
+          "type": "string",
+          "enum": ["RULE_BASED", "EVALUATED", "UNCALIBRATED"]
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "data_completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "missing_fields"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["COMPLETE", "PARTIAL", "INSUFFICIENT"]
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "disclaimer_code": {
+      "type": "string",
+      "const": "PROVISIONAL_MVP_ANALYSIS"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

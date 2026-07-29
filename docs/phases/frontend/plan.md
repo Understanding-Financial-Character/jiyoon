@@ -7,7 +7,11 @@ accepted.
 
 ## Implementation Scope
 
-- To be defined when the frontend phase starts.
+- MVP input form.
+- Loading, result, empty, and error states.
+- API contract integration.
+- Provisional-result and uncertainty presentation.
+- Contract mock and accessibility checks.
 
 ## Excluded Scope
 
@@ -18,7 +22,10 @@ accepted.
 
 ## Modules Expected To Change
 
-- To be defined when the frontend phase starts.
+- Frontend screens and state management.
+- API client and contract fixtures.
+- Frontend validation helpers.
+- Accessibility and interaction tests.
 
 ## Preconditions
 
@@ -27,4 +34,8 @@ accepted.
 
 ## Completion Criteria
 
-- To be defined before frontend implementation starts.
+- MVP input, loading, result, empty, and error states are implemented.
+- Frontend requests conform to the accepted API contract.
+- Client-side validation does not replace server-side validation.
+- Provisional-result and uncertainty labels are visible.
+- Contract mock tests and accessibility checks pass.

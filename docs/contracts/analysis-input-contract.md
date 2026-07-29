@@ -1,8 +1,19 @@
 # Analysis Input Contract
 
-## Status
+## Contract Metadata
 
-Draft for MVP planning. No runtime implementation is included in Phase 0.
+- Status: Draft
+- Version: 0.1.0
+- Owner: Backend
+- Reviewers: Frontend, AI, Security
+- Effective From: Not applicable
+- Replaces: None
+- Breaking Change: No
+
+## Source Of Truth
+
+The machine-readable input schema is
+`docs/contracts/schemas/analysis-request.schema.json`.
 
 ## Allowed Input Categories
 
@@ -22,11 +33,11 @@ Draft for MVP planning. No runtime implementation is included in Phase 0.
 ## Data Handling Requirements
 
 - Classify each field using `docs/security/data-classification.md`.
-- Do not log sensitive values unless they are test fixtures approved for documentation.
+- Sensitive and Restricted values must never be written to application logs.
+- Test fixtures must be fully synthetic and classified as Internal.
 - Keep analysis input minimal and purpose-bound.
 
 ## Open Questions
 
-- Exact MVP field names are not finalized in Phase 0.
-- Validation limits and enum values will be finalized in the backend and frontend
-  phases.
+- Validation limits and enum values may be revised before the contract moves from
+  Draft to Accepted.

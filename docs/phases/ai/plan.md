@@ -6,7 +6,11 @@ Implement AI analysis behavior after input and output contracts are accepted.
 
 ## Implementation Scope
 
-- To be defined when the AI phase starts.
+- Analysis input transformation.
+- Model and prompt orchestration.
+- Output schema validation.
+- Prohibited conclusion checks.
+- Analysis limitations and confidence handling.
 
 ## Excluded Scope
 
@@ -16,7 +20,10 @@ Implement AI analysis behavior after input and output contracts are accepted.
 
 ## Modules Expected To Change
 
-- To be defined when the AI phase starts.
+- AI analysis orchestration.
+- Prompt and rule version tracking.
+- Analysis output validation.
+- AI fixtures and evaluation checks.
 
 ## Preconditions
 
@@ -25,4 +32,10 @@ Implement AI analysis behavior after input and output contracts are accepted.
 
 ## Completion Criteria
 
-- To be defined before AI implementation starts.
+- Accepted input fields are transformed into the analysis input schema.
+- Model output is validated against the output schema.
+- Model, prompt, and analysis-rule versions are recorded.
+- Prohibited financial conclusions are tested.
+- Uncertainty and limitation fields are always returned.
+- Evaluation criteria and minimum acceptance thresholds are documented.
+- Failure and timeout behavior follows the error contract.

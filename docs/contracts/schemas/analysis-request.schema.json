@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-request.schema.json",
+  "title": "AnalysisRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "schema_version", "profile", "scenario"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["user_id"],
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mbti_type": {
+          "type": "string",
+          "enum": [
+            "ISTJ",
+            "ISFJ",
+            "INFJ",
+            "INTJ",
+            "ISTP",
+            "ISFP",
+            "INFP",
+            "INTP",
+            "ESTP",
+            "ESFP",
+            "ENFP",
+            "ENTP",
+            "ESTJ",
+            "ESFJ",
+            "ENFJ",
+            "ENTJ"
+          ]
+        },
+        "mbti_visibility": {
+          "type": "string",
+          "enum": ["PRIVATE", "GROUP", "PUBLIC"]
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship_type"],
+      "properties": {
+        "relationship_type": {
+          "type": "string",
+          "enum": ["SELF", "FRIEND", "PARTNER", "FAMILY", "GROUP_MEMBER"]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "merchant_name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "transaction_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

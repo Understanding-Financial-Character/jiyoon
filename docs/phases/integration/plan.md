@@ -7,7 +7,10 @@ completed its own verification.
 
 ## Implementation Scope
 
-- To be defined when the integration phase starts.
+- End-to-end MVP analysis flow.
+- Cross-layer contract verification.
+- Failure, timeout, authorization, and mismatch cases.
+- Evidence capture and limitation review.
 
 ## Excluded Scope
 
@@ -18,7 +21,10 @@ completed its own verification.
 
 ## Modules Expected To Change
 
-- To be defined when the integration phase starts.
+- End-to-end tests.
+- Contract test fixtures.
+- Integration verification documentation.
+- Evidence under `docs/evidence/`.
 
 ## Preconditions
 
@@ -27,4 +33,9 @@ completed its own verification.
 
 ## Completion Criteria
 
-- To be defined before integration work starts.
+- End-to-end happy-path flow passes.
+- Validation, authorization, AI failure, timeout, and contract mismatch cases pass.
+- Cross-user result access is rejected.
+- Sensitive values are absent from browser, server, and analysis logs.
+- Evidence is stored under `docs/evidence` and linked here.
+- All known limitations are documented.

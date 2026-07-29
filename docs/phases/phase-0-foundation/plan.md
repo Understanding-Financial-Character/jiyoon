@@ -7,6 +7,7 @@ implementation phases, contracts, security classification, and verification crit
 
 ## Implementation Scope
 
+- Preserve existing documentation locations and map them to phase tracking.
 - Reconfirm MVP included and excluded scope.
 - Define frontend, backend, and AI responsibility boundaries.
 - Add API and analysis contract management documents.
@@ -29,6 +30,8 @@ implementation phases, contracts, security classification, and verification crit
 
 - `docs/architecture/`
 - `docs/contracts/`
+- `docs/development/`
+- `docs/evidence/`
 - `docs/phases/`
 - `docs/security/`
 - `docs/decisions/`
@@ -42,9 +45,20 @@ implementation phases, contracts, security classification, and verification crit
 - Phase work is performed on a dedicated branch.
 - Existing user changes are preserved.
 
+## Existing Document Mapping
+
+| Existing document | Canonical location | Related phase | Action |
+|---|---|---|---|
+| MVP scope | `docs/development/mvp-scope.md` | All phases | Preserve as canonical scope source |
+| Feature specification | `docs/development/feature-spec.md` | Backend, Frontend | Preserve and link from phase work |
+| Scenarios | `docs/development/scenarios.md` | AI, Frontend | Preserve and link from phase work |
+| Architecture overview | `docs/architecture/overview.md` | All phases | Extend without replacing |
+| Development evidence | `docs/evidence/` | All phases | Preserve and link from verification files |
+
 ## Completion Criteria
 
 - Phase 0 documents exist and follow the requested minimum structure.
+- Existing development and evidence documentation locations are present and mapped.
 - MVP included and excluded scope is documented.
 - Frontend, backend, and AI boundaries are documented.
 - Contract management rules are documented.

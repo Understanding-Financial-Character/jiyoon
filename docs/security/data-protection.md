@@ -6,7 +6,7 @@ Data protection controls are documented but not implemented in Phase 0.
 
 ## Required Controls Before Runtime Use
 
-- Define retention rules for analysis requests and results.
+- Define retention rules for analysis requests and results through ADR-003.
 - Avoid storing unnecessary raw financial details.
 - Protect sensitive data in transit and at rest.
 - Redact sensitive values in logs and errors.
